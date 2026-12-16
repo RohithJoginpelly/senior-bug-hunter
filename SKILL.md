@@ -53,6 +53,15 @@ the Cyber Kill Chain, and the 14 MITRE ATT&CK tactics. Use it to:
 
 Read that file when you need to name, explain, or remediate a specific vulnerability class.
 
+## Hunting high & critical bugs
+
+`references/high-severity-hunting.md` is the "where the money is" guide: the vulnerability
+classes that score High–Critical (Broken Access Control / IDOR, SSRF, auth bypass / account
+takeover, business logic, injection), how to hunt each, a hands-on cross-tenant IDOR
+exercise against your own stores, and the toolkit (Burp Suite, PortSwigger Web Security
+Academy, Hacktivity). Read it when the goal is finding impactful bugs rather than mapping
+surface — low-severity header findings are rarely reportable, so this is where to focus.
+
 ## The recon scanner
 
 `scripts/recon.py` is a safe, stdlib-first all-in-one recon tool. It refuses to run until

@@ -83,6 +83,8 @@ impact, remediation:
 
 - [Insecure Direct Object References (IDOR)](writeups/idor-insecure-direct-object-references.md)
   — PortSwigger Web Security Academy, Access Control track.
+- [User ID Controlled by Request Parameter](writeups/user-id-controlled-by-request-parameter.md)
+  — horizontal privilege escalation via a trusted `id` parameter; PortSwigger Access Control.
 
 More added as the work continues.
 
