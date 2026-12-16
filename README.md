@@ -1,23 +1,31 @@
 # Senior Bug Hunter
 
-A security-testing toolkit: a methodology, an attack-pattern knowledge base, and a safe
-all-in-one reconnaissance scanner — built for **authorized** testing (your own lab, a
-scoped bug-bounty program, a CTF, a signed engagement).
+A web/network/cloud security-testing toolkit: a methodology, an attack-pattern knowledge
+base, a high-severity hunting guide, and a safe all-in-one reconnaissance scanner — built
+for **authorized** testing (your own lab, a scoped bug-bounty program, a CTF, a signed
+engagement).
 
-It's packaged as a Claude skill, but every piece stands on its own and the scanner runs
-anywhere Python 3 does.
+Everything here is for authorized testing and learning. The scanner is recon-only — it
+maps a target's attack surface, it does not exploit, brute-force, or flood anything — and
+it refuses to run until the operator confirms authorization. The repo doubles as a learning
+log: see `writeups/` for solved labs.
 
 ## What's inside
 
 ```
 senior-bug-hunter/
-├── SKILL.md                      # the skill: how to work a target like a senior
+├── SKILL.md                      # how to work a target like a senior
 ├── README.md                     # this file
+├── LICENSE                       # MIT
 ├── references/
 │   ├── attack-patterns.md        # how attacks run, get detected, get fixed
 │   │                             #   (OWASP Top 10:2025, MITRE ATT&CK, kill chain,
 │   │                             #    network + cloud)
-│   └── methodology.md            # the 7-phase hunter workflow, scope → retest
+│   ├── methodology.md            # the 7-phase hunter workflow, scope → retest
+│   └── high-severity-hunting.md  # where High/Critical bugs live and how to hunt each
+│                                 #   (IDOR, SSRF, auth bypass, logic) + a cross-tenant drill
+├── writeups/
+│   └── idor-insecure-direct-object-references.md   # solved lab, documented
 └── scripts/
     └── recon.py                  # safe all-in-one recon scanner
 ```
@@ -67,6 +75,16 @@ pip install dnspython   # optional, enables full DNS records
 2. Run `recon.py` to map the surface.
 3. Use `references/attack-patterns.md` to classify what you find, decide where to test
    next, and write the remediation in your report.
+
+## Write-ups
+
+Solved labs and findings, documented the way a real report is written — root cause, repro,
+impact, remediation:
+
+- [Insecure Direct Object References (IDOR)](writeups/idor-insecure-direct-object-references.md)
+  — PortSwigger Web Security Academy, Access Control track.
+
+More added as the work continues.
 
 ## The one rule
 
